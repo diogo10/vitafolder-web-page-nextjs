@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Reveal } from "./Reveal";
 
 export function CtaSection() {
@@ -17,21 +16,6 @@ export function CtaSection() {
             credit card needed.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-deep"
-            >
-              Get started for free
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M5 12h14m-6-6 6 6-6 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
             <a
               href="https://play.google.com/store/apps/details?id=com.housemira.app"
               target="_blank"
