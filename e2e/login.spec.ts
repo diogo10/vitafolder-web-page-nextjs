@@ -15,14 +15,11 @@ test("login page renders the email/password form", async ({ page }) => {
   await expect(page.getByText(/all rights reserved/i)).toBeVisible();
 });
 
-test("Get Started on the landing page navigates to the login page", async ({ page }) => {
+test("landing page does not display a Get Started call to action", async ({ page }) => {
   await page.goto("/");
-  await page
-    .getByRole("link", { name: /get started/i })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { name: /welcome back/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /get started/i })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: /ready to simplify family life/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /google play/i })).toBeVisible();
 });
 
 test("login validates empty fields before submitting", async ({ page }) => {
