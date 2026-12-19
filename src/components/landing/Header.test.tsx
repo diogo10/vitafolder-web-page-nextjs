@@ -4,25 +4,28 @@ import { describe, expect, it } from "vitest";
 import { Header } from "./Header";
 
 describe("Header", () => {
-  it("renders brand and primary navigation", () => {
+  it("renders brand and primary navigation without a Get Started action", () => {
     render(<Header />);
     expect(screen.getByLabelText(/housemira home/i)).toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: /primary/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^features$/i })).toHaveAttribute("href", "/#features");
+    const primaryNav = screen.getByRole("navigation", { name: /primary/i });
+    expect(primaryNav).toBeInTheDocument();
+    expect(within(primaryNav).getByRole("link", { name: /^features$/i })).toHaveAttribute(
+      "href",
+      "/#features"
+    );
+    expect(within(primaryNav).queryByRole("link", { name: /get started/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /^pricing$/i })).not.toBeInTheDocument();
   });
 
-  it("links Get Started to the login page", () => {
-    render(<Header />);
-    expect(screen.getByRole("link", { name: /get started/i })).toHaveAttribute("href", "/login");
-  });
-
-  it("toggles the mobile menu open and closed", async () => {
+  it("toggles the mobile menu open and closed without a Get Started action", async () => {
     const user = userEvent.setup();
     render(<Header />);
 
     await user.click(screen.getByRole("button", { name: /open menu/i }));
-    expect(screen.getByRole("navigation", { name: /mobile/i })).toBeInTheDocument();
+    const mobileNav = screen.getByRole("navigation", { name: /mobile/i });
+    expect(mobileNav).toBeInTheDocument();
+    expect(within(mobileNav).getByRole("link", { name: /^features$/i })).toBeInTheDocument();
+    expect(within(mobileNav).queryByRole("link", { name: /get started/i })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /close menu/i }));
     expect(screen.queryByRole("navigation", { name: /mobile/i })).not.toBeInTheDocument();
