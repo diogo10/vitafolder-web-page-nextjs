@@ -33,15 +33,12 @@ describe("HowItWorks", () => {
 });
 
 describe("CtaSection", () => {
-  it("renders signup actions", () => {
+  it("renders the section without a Get Started action and preserves Google Play", () => {
     render(<CtaSection />);
     expect(
       screen.getByRole("heading", { name: /ready to simplify family life/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /get started for free/i })).toHaveAttribute(
-      "href",
-      "/login"
-    );
+    expect(screen.queryByRole("link", { name: /get started/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /google play/i })).toBeInTheDocument();
   });
 
